@@ -1,0 +1,81 @@
+<div
+  class="upload-zone"
+  [class.has-file]="selectedFile()"
+  appDragDrop
+  (fileDropped)="onFileDrop($event)"
+  (click)="onZoneClick()"
+  (keydown.enter)="onZoneClick()"
+  tabindex="0">
+
+  <!-- Back button -->
+  <div class="inside-box-header">
+    <button class="btn-back-inside" (click)="goBack.emit(); $event.stopPropagation()">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </button>
+  </div>
+
+  <!-- Upload placeholder -->
+  @if (!selectedFile()) {
+    <div class="upload-placeholder">
+      <div class="upload-icon-wrap">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+      </div>
+      <h3 class="upload-title">Haz clic aquí o arrastra tu archivo</h3>
+      <p class="upload-hint">Puede ser una imagen, audio o video</p>
+      <span class="upload-formats">JPG · PNG · MP4 · MP3 · WAV · y más</span>
+    </div>
+  }
+
+  <!-- Image preview -->
+  @if (selectedFile() && fileType() === 'image') {
+    <div class="media-viewer-wrapper">
+      <div class="audio-header-bar text-center">
+        <span class="audio-title-blue">PREVISUALIZACIÓN DE ARCHIVO</span>
+      </div>
+      <div class="audio-timer-badge-center">
+        {{ selectedFile()!.name }} · {{ selectedFile()!.size | fileSize }}
+      </div>
+      <div class="media-frame-premium">
+        <img [src]="previewUrl()" class="preview-img-premium" [alt]="selectedFile()!.name">
+      </div>
+    </div>
+  }
+
+  <!-- Video preview -->
+  @if (selectedFile() && fileType() === 'video') {
+    <div class="media-viewer-wrapper">
+      <div class="audio-header-bar text-center">
+        <span class="audio-title-blue">PREVISUALIZACIÓN DE ARCHIVO</span>
+      </div>
+      <div class="audio-timer-badge-center">
+        {{ selectedFile()!.name }} · {{ selectedFile()!.size | fileSize }}
+      </div>
+      <div class="media-frame-premium" (click)="$event.stopPropagation()">
+        <video [src]="previewUrl()" controls class="preview-video-premium"></video>
+      </div>
+    </div>
+  }
+
+  <!-- Audio preview -->
+  @if (selectedFile() && fileType() === 'audio') {
+    <div (click)="$event.stopPropagation()">
+      <app-audio-player [audioSrc]="previewUrl()!" [fileName]="selectedFile()!.name" />
+    </div>
+  }
+
+  <!-- Remove file button -->
+  @if (selectedFile()) {
+    <div class="remove-file-wrapper">
+      <button class="btn-danger-outline" (click)="clearFile($event)">
+        <i class="fa-solid fa-trash-can"></i> Quitar archivo
+      </button>
+    </div>
+  }
+</div>
+
+<input type="file" #fileInput hidden accept="image/*,video/*,audio/*" (change)="onFileSelected($event)">
+
+<button class="btn-analyze btn-glow mt-4" [disabled]="!selectedFile()" (click)="onAnalyze()" style="margin-top: 30px;">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  Analizar archivo
+</button>

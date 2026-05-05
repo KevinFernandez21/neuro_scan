@@ -1,0 +1,50 @@
+<section>
+  <app-page-header tagline="Simulador de detección" />
+
+  <div class="card-main text-center">
+    @switch (gameState()) {
+      @case ('intro') {
+        <div class="intro-block">
+          <p class="text-secondary mb-4">Pon a prueba tu capacidad para distinguir contenido real del generado por IA.</p>
+          <button class="btn-analyze" (click)="startChallenge()">
+            <i class="fa-solid fa-play"></i> Comenzar prueba
+          </button>
+        </div>
+      }
+      @case ('playing') {
+        <p class="text-muted small mb-2">Muestra {{ currentIndex() + 1 }} / {{ totalItems() }}</p>
+
+        <div class="challenge-media-placeholder mb-4">
+          <i class="fa-solid fa-image placeholder-icon"></i>
+          <p class="text-muted small">Vista previa del contenido</p>
+        </div>
+
+        @if (!showFeedback()) {
+          <div class="d-flex gap-3 justify-content-center">
+            <button class="btn btn-outline-success px-4" (click)="answerChallenge('REAL')">Es real</button>
+            <button class="btn btn-outline-danger px-4" (click)="answerChallenge('IA')">Es falso</button>
+          </div>
+        }
+
+        @if (showFeedback()) {
+          <div class="feedback-block mt-4">
+            <h4 class="mb-2" [class.text-success]="feedbackTitle() === '¡Correcto!'" [class.text-danger]="feedbackTitle() === 'Incorrecto'">
+              {{ feedbackTitle() }}
+            </h4>
+            <p class="small text-secondary mb-3">{{ feedbackReason() }}</p>
+            <button class="btn btn-sm btn-info" (click)="nextChallenge()">Siguiente</button>
+          </div>
+        }
+      }
+      @case ('result') {
+        <div class="result-block">
+          <h2 class="mb-2">Completado</h2>
+          <p class="h4 mb-4">Puntuación: <span class="text-info fw-bold">{{ score() }} / {{ totalItems() }}</span></p>
+          <button class="btn-analyze" (click)="resetChallenge()">
+            <i class="fa-solid fa-rotate-left"></i> Intentar de nuevo
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

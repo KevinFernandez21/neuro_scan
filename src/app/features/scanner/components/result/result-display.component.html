@@ -1,0 +1,12 @@
+<div class="result-header-modern">
+  <p class="result-subheading">Resultado del análisis de evidencia</p>
+</div>
+
+<app-verdict-card [result]="result()" />
+
+<div class="result-actions-simple">
+  <button class="btn-analyze btn-secondary-action" (click)="scanAgain.emit()">
+    <i class="fa-solid fa-rotate-left"></i>
+    Analizar otro archivo
+  </button>
+</div>

@@ -1,0 +1,20 @@
+<section>
+  <app-page-header tagline="Ayuda y contacto" />
+
+  <div class="card-main">
+    <div class="contact-grid">
+      @for (c of contacts; track c.title) {
+        <div class="flat-card">
+          <div class="card-icon-box">
+            <i [class]="c.icon"></i>
+          </div>
+          <h4 class="card-title">{{ c.title }}</h4>
+          <p class="card-desc">{{ c.desc }}</p>
+          <a [href]="c.href" class="card-action-btn">
+            {{ c.action }} <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

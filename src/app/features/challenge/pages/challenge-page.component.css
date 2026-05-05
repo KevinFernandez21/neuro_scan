@@ -1,0 +1,38 @@
+section {
+  width: 100%;
+  max-width: 900px;
+}
+
+.intro-block,
+.result-block {
+  padding: 40px 20px;
+}
+
+.challenge-media-placeholder {
+  width: 100%;
+  max-width: 500px;
+  height: 250px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.placeholder-icon {
+  font-size: 3rem;
+  color: var(--text-muted);
+  opacity: 0.3;
+}
+
+.feedback-block {
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.h4 {
+  font-size: 1.5rem;
+}

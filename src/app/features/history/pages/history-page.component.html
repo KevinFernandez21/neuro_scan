@@ -1,0 +1,46 @@
+<section>
+  <app-page-header tagline="Historial de análisis" />
+
+  <div class="card-main">
+    <div class="history-toolbar">
+      <div class="history-count-badge">{{ historyService.count() }} análisis</div>
+      <button class="btn-danger-outline" (click)="clearDatabase()">
+        <i class="fa-solid fa-trash-can"></i> Borrar historial
+      </button>
+    </div>
+
+    @if (historyService.count() > 0) {
+      <div class="history-scroll-container">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Archivo</th>
+              <th>Resultado</th>
+              <th class="text-end">Reporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of historyService.history(); track $index) {
+              <tr>
+                <td>{{ item.date }}</td>
+                <td>{{ item.name | truncate:35 }}</td>
+                <td><app-verdict-badge [verdict]="item.verdict" /></td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-info" (click)="exportPdf(item)">
+                    <i class="fa-solid fa-file-pdf"></i> PDF
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <i class="fa-solid fa-clock-rotate-left empty-icon"></i>
+        <p>No hay análisis registrados aún.</p>
+      </div>
+    }
+  </div>
+</section>

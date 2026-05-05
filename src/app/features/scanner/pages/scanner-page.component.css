@@ -1,0 +1,31 @@
+section {
+  width: 100%;
+  max-width: 900px;
+}
+
+.analyzing-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.spinner-ring {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--brand-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 24px;
+}
+
+.analyzing-text {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.analyzing-hint {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}

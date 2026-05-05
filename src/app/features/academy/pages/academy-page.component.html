@@ -1,0 +1,29 @@
+<section>
+  <app-page-header tagline="Aprende a detectar contenido falso" />
+
+  <div class="card-main">
+    <div class="academy-grid">
+      @for (card of cards; track card.title) {
+        <div class="flat-card">
+          <div class="card-icon-box"><i [class]="card.icon"></i></div>
+          <h5 class="card-title">{{ card.title }}</h5>
+          <p class="card-desc">{{ card.desc }}</p>
+          <ul class="card-indicators">
+            @for (indicator of card.indicators; track indicator) {
+              <li><i class="fa-solid fa-check"></i> {{ indicator }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <div class="academy-note-premium">
+      <div class="note-icon-glow"><i class="fa-solid fa-lightbulb"></i></div>
+      <div class="note-content">
+        <strong>Consejo de Seguridad:</strong> Siempre verifica la fuente original del contenido
+        antes de compartirlo. Un archivo de mayor resolución permite que los algoritmos de TALOS
+        detecten anomalías con un 40% más de precisión.
+      </div>
+    </div>
+  </div>
+</section>

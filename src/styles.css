@@ -1,0 +1,5 @@
+@import './app/styles/_variables.css';
+@import './app/styles/_reset.css';
+@import './app/styles/_typography.css';
+@import './app/styles/_animations.css';
+@import './app/styles/_utilities.css';

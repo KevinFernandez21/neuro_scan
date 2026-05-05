@@ -1,0 +1,34 @@
+<section>
+  <app-page-header
+    [tagline]="currentView() === 'result' ? '' : 'Revisa si un archivo es confiable'" />
+
+  @switch (currentView()) {
+    @case ('selection') {
+      <app-mode-selection (modeSelected)="onModeSelected($event)" />
+    }
+    @case ('file') {
+      <app-file-scan
+        (goBack)="onGoBack()"
+        (analyzeRequested)="onAnalyzeFile($event)" />
+    }
+    @case ('url') {
+      <app-url-scan
+        (goBack)="onGoBack()"
+        (analyzeRequested)="onAnalyzeUrl($event)" />
+    }
+    @case ('analyzing') {
+      <div class="analyzing-state">
+        <div class="spinner-ring"></div>
+        <p class="analyzing-text">Analizando contenido...</p>
+        <p class="analyzing-hint">Esto puede tomar unos segundos</p>
+      </div>
+    }
+    @case ('result') {
+      @if (analysisResult(); as result) {
+        <app-result-display
+          [result]="result"
+          (scanAgain)="onScanAgain()" />
+      }
+    }
+  }
+</section>

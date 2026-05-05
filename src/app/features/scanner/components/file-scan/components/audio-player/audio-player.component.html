@@ -1,0 +1,17 @@
+<div class="audio-container">
+  <div class="audio-header-bar text-center">
+    <span class="audio-title-blue">REPRODUCTOR DE AUDIO</span>
+  </div>
+  <div class="audio-timer-badge-center">
+    {{ currentTime() }} / {{ totalTime() }}
+  </div>
+  <div #waveformContainer class="waveform-box"></div>
+  <div class="audio-controls-big">
+    <button class="btn-play-big" [class.playing]="isPlaying()" (click)="togglePlay()">
+      <i [class]="isPlaying() ? 'fa-solid fa-pause' : 'fa-solid fa-play'"></i>
+    </button>
+    <button class="btn-stop-big" (click)="stop()">
+      <i class="fa-solid fa-square"></i>
+    </button>
+  </div>
+</div>

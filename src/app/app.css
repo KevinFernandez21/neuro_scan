@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.grid-pulse {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.grid-pulse::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 0%, var(--bg-main) 100%);
+  pointer-events: none;
+}
+
+.page-wrapper {
+  margin-left: 280px;
+  padding: 60px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 991px) {
+  .page-wrapper {
+    margin-left: 0;
+    padding: 80px 20px 40px;
+  }
+}

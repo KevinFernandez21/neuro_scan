@@ -1,0 +1,79 @@
+<div class="url-zone">
+  <!-- Back button -->
+  <div class="inside-box-header">
+    <button class="btn-back-inside" (click)="goBack.emit()">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </button>
+  </div>
+
+  <!-- Header -->
+  <div class="url-header-block">
+    <div class="url-icon-wrap-premium">
+      <div class="icon-ring-pulse"></div>
+      <i class="fa-solid fa-globe"></i>
+    </div>
+    <h3 class="upload-title">Pega el enlace aquí</h3>
+    <p class="upload-hint">TALOS extraerá el contenido automáticamente</p>
+
+    <!-- Platform chips -->
+    <div class="platform-support-row">
+      @for (p of platforms; track p.key) {
+        <div class="platform-chip" [class.active]="detectedPlatform() === p.key">
+          <i [class]="p.icon"></i> {{ p.label }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- URL Preview Card -->
+  @if (showPreview()) {
+    <div class="url-preview-card">
+      <div class="url-preview-inner">
+        <div class="url-thumb-wrap">
+          <div class="url-thumb-icon">
+            <i [class]="platformInfo().icon"></i>
+          </div>
+        </div>
+        <div class="url-meta-info">
+          <span class="url-badge">
+            <i [class]="platformInfo().icon"></i>
+            <span>{{ platformInfo().badge }}</span>
+          </span>
+          <div class="url-title-text">{{ platformInfo().title }}</div>
+          <div class="url-meta-text">Listo para analizar</div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- URL Input -->
+  <div class="url-input-group-premium">
+    <i class="fa-solid fa-link url-input-icon"></i>
+    <input
+      type="text"
+      class="url-input-field"
+      placeholder="https://www.ejemplo.com/video..."
+      [value]="urlValue()"
+      (input)="onInput($event)"
+      (keypress)="onKeyPress($event)"
+      autocomplete="off"
+      spellcheck="false">
+    <button class="url-paste-btn" (click)="pasteFromClipboard($event)" title="Pegar desde portapapeles">
+      <i class="fa-solid fa-paste"></i>
+    </button>
+    @if (hasUrl()) {
+      <button class="url-clear-btn" (click)="clearUrl($event)">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    }
+  </div>
+
+  <button
+    class="btn-analyze btn-glow mt-4"
+    [disabled]="!hasUrl()"
+    (click)="onAnalyze()"
+    style="max-width: 400px; margin-top: 30px;">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Analizar enlace
+  </button>
+</div>

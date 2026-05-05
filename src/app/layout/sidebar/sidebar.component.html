@@ -1,0 +1,48 @@
+<!-- Mobile hamburger -->
+<button class="btn-hamburger" (click)="toggleMobile()">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- Backdrop -->
+<div
+  class="sidebar-backdrop"
+  [class.active]="isMobileOpen()"
+  (click)="closeMobile()"></div>
+
+<!-- Sidebar -->
+<aside
+  class="sidebar"
+  [class.collapsed]="isCollapsed()"
+  [class.open]="isMobileOpen()">
+
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-main">
+      <span class="logo-mark">T</span>
+      <div class="logo-text-wrapper">
+        <div class="logo-name">TALOS</div>
+        <div class="logo-sub">Verificador de archivos</div>
+      </div>
+    </div>
+    <button class="btn-sidebar-collapse" (click)="toggleCollapse()" title="Contraer menú">
+      <i class="fa-solid fa-bars-staggered"></i>
+    </button>
+  </div>
+
+  <ul class="nav-menu">
+    @for (item of navItems; track item.path) {
+      <li routerLinkActive="active">
+        <a [routerLink]="item.path" [title]="item.label" (click)="onNavClick()">
+          <i [class]="item.icon + ' nav-icon'"></i>
+          <span class="nav-text">{{ item.label }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <div class="sidebar-footer-area">
+    <div class="status-pill">
+      <span class="status-dot-live"></span>
+      <span class="status-text">Servicio activo</span>
+    </div>
+  </div>
+</aside>

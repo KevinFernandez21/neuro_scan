@@ -1,0 +1,78 @@
+.verdict-card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .verdict-card-modern { flex-direction: column; text-align: center; }
+}
+
+.verdict-icon-glow {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.verdict-content-modern {
+  flex-grow: 1;
+}
+
+.verdict-title-modern {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.verdict-desc-modern {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.verdict-footer-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+}
+
+/* IA state */
+:host.result-ia .verdict-card-modern { border-top: 3px solid var(--color-danger); box-shadow: 0 10px 40px -15px rgba(239, 68, 68, 0.2); }
+:host.result-ia .verdict-icon-glow { color: var(--color-danger); background: rgba(239, 68, 68, 0.1); }
+:host.result-ia .verdict-title-modern { color: var(--color-danger); }
+:host.result-ia .verdict-footer-tag { color: var(--color-danger); background: rgba(239, 68, 68, 0.05); }
+
+/* REAL state */
+:host.result-real .verdict-card-modern { border-top: 3px solid var(--color-success); box-shadow: 0 10px 40px -15px rgba(16, 185, 129, 0.2); }
+:host.result-real .verdict-icon-glow { color: var(--color-success); background: rgba(16, 185, 129, 0.1); }
+:host.result-real .verdict-title-modern { color: var(--color-success); }
+:host.result-real .verdict-footer-tag { color: var(--color-success); background: rgba(16, 185, 129, 0.05); }
+
+/* INCIERTO state */
+:host.result-warn .verdict-card-modern { border-top: 3px solid var(--color-warning); box-shadow: 0 10px 40px -15px rgba(245, 158, 11, 0.2); }
+:host.result-warn .verdict-icon-glow { color: var(--color-warning); background: rgba(245, 158, 11, 0.1); }
+:host.result-warn .verdict-title-modern { color: var(--color-warning); }
+:host.result-warn .verdict-footer-tag { color: var(--color-warning); background: rgba(245, 158, 11, 0.05); }
